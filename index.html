@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B1626">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guest Wi-Fi details.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8D%A3%3C/text%3E%3C/svg%3E">
+<title>Sushi 5G</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+
+<style>
+  :root{
+    --nori:#0B1626;
+    --ai:#1E3F63;
+    --ai-deep:#12263D;
+    --rice:#F5F0E6;
+    --rice-dim:rgba(245,240,230,.56);
+    --rice-faint:rgba(245,240,230,.30);
+    --salmon:#F0836A;
+    --wasabi:#A9C46C;
+    --bamboo:#8A6F4E;
+    --edge:rgba(245,240,230,.11);
+    --surface:rgba(245,240,230,.045);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    min-height:100dvh;
+    padding:32px 20px calc(32px + env(safe-area-inset-bottom));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--nori);
+    background-image:radial-gradient(125% 85% at 50% -10%, #22486F 0%, var(--ai-deep) 46%, var(--nori) 100%);
+    background-attachment:fixed;
+    color:var(--rice);
+    font-family:"Zen Kaku Gothic New","Hiragino Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  .counter{
+    width:100%;
+    max-width:392px;
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+    padding:34px 26px 28px;
+    border:1px solid var(--edge);
+    border-radius:24px;
+    background:var(--surface);
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.85);
+  }
+
+  /* ---- masthead ---------------------------------------------------- */
+  .masthead{display:flex;align-items:center;gap:12px}
+  .eyebrow{
+    margin:0;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--rice-faint);
+    white-space:nowrap;
+  }
+  .rule{flex:1;height:1px;background:var(--edge)}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--salmon);flex:none}
+
+  /* ---- fields ------------------------------------------------------ */
+  .field{display:flex;flex-direction:column;gap:10px}
+  .label{
+    margin:0;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--rice-faint);
+  }
+  .label-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+
+  .ssid{
+    margin:0;
+    font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+    font-weight:800;
+    font-size:clamp(34px,10vw,42px);
+    line-height:1.05;
+    letter-spacing:-.005em;
+    text-wrap:balance;
+  }
+
+  /* ---- the noren slot ---------------------------------------------- */
+  .slot{
+    position:relative;
+    overflow:hidden;
+    min-height:92px;
+    display:grid;
+    place-items:center;
+    padding:0 16px;
+    border-radius:14px;
+    background:rgba(11,22,38,.55);
+    border:1px solid var(--edge);
+  }
+
+  .secret{
+    margin:0;
+    font-family:"DM Mono","SF Mono",ui-monospace,monospace;
+    font-weight:500;
+    font-size:clamp(21px,6.2vw,26px);
+    letter-spacing:.055em;
+    color:var(--rice);
+    opacity:0;
+    transform:translateY(4px);
+    transition:opacity .3s var(--ease) .2s, transform .4s var(--ease) .2s;
+    -webkit-user-select:all;user-select:all;
+    word-break:break-all;
+    text-align:center;
+  }
+  .slot.open .secret{opacity:1;transform:none}
+
+  .rod{
+    position:absolute;
+    top:0;left:0;right:0;
+    height:4px;
+    background:linear-gradient(180deg,#A78859,var(--bamboo) 60%,#5E4B33);
+    z-index:3;
+    transition:opacity .5s var(--ease);
+  }
+  .slot.open .rod{opacity:.3}
+
+  .panel{
+    position:absolute;
+    top:0;bottom:0;
+    width:50.4%;
+    overflow:hidden;
+    z-index:2;
+    background:linear-gradient(180deg,#25517E 0%,#1B3E62 55%,#16334F 100%);
+    transform-origin:top center;
+    transition:transform .62s var(--ease);
+    will-change:transform;
+  }
+  .panel::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(90deg,rgba(245,240,230,.05) 0 1px,transparent 1px 3px);
+    opacity:.7;
+  }
+  .panel-l{left:0;box-shadow:inset -1px 0 0 rgba(11,22,38,.5)}
+  .panel-r{right:0;box-shadow:inset 1px 0 0 rgba(245,240,230,.06)}
+
+  .crest{
+    position:absolute;
+    top:50%;
+    font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    font-weight:600;
+    font-size:66px;
+    line-height:1;
+    color:var(--rice);
+    opacity:.15;
+    pointer-events:none;
+  }
+  .panel-l .crest{left:100%;transform:translate(-50%,-50%)}
+  .panel-r .crest{left:0;transform:translate(-50%,-50%)}
+
+  .slot.open .panel-l{transform:translateX(-100.5%) rotate(-1.6deg)}
+  .slot.open .panel-r{transform:translateX(100.5%) rotate(1.6deg);transition-delay:.06s}
+
+  /* ---- controls ----------------------------------------------------- */
+  .toggle{
+    appearance:none;
+    border:0;
+    background:none;
+    padding:2px 0;
+    font:inherit;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--salmon);
+    cursor:pointer;
+    border-bottom:1px solid rgba(240,131,106,.35);
+    transition:color .2s,border-color .2s;
+  }
+  .toggle:hover{border-color:var(--salmon)}
+
+  .copy{
+    appearance:none;
+    border:0;
+    width:100%;
+    padding:19px 20px;
+    border-radius:999px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.01em;
+    color:var(--ai-deep);
+    background:var(--salmon);
+    cursor:pointer;
+    transition:background .28s var(--ease), color .28s var(--ease), transform .12s var(--ease);
+    box-shadow:0 12px 26px -14px rgba(240,131,106,.9);
+  }
+  .copy:active{transform:scale(.985)}
+  .copy.done{background:var(--wasabi);box-shadow:0 12px 26px -14px rgba(169,196,108,.9)}
+
+  .hint{
+    margin:0;
+    text-align:center;
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--rice-dim);
+  }
+  .hint b{color:var(--rice);font-weight:500}
+
+  :focus-visible{outline:2px solid var(--salmon);outline-offset:3px;border-radius:4px}
+
+  /* ---- entrance ------------------------------------------------------ */
+  .rise{animation:rise .6s var(--ease) both}
+  .counter > :nth-child(1){animation-delay:.02s}
+  .counter > :nth-child(2){animation-delay:.10s}
+  .counter > :nth-child(3){animation-delay:.18s}
+  .counter > :nth-child(4){animation-delay:.26s}
+  .counter > :nth-child(5){animation-delay:.34s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before{animation-duration:.001s!important;transition-duration:.001s!important}
+  }
+</style>
+</head>
+<body>
+<main class="counter">
+  <div class="masthead rise">
+    <span class="dot"></span>
+    <p class="eyebrow">Guest Wi-Fi</p>
+    <span class="rule"></span>
+  </div>
+
+  <section class="field rise">
+    <p class="label">Network</p>
+    <p class="ssid">Sushi 5G</p>
+  </section>
+
+  <section class="field rise">
+    <div class="label-row">
+      <p class="label" id="pw-label">Password</p>
+      <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="slot">Show</button>
+    </div>
+    <div class="slot" id="slot">
+      <p class="secret" id="secret" aria-labelledby="pw-label">ilovesushi</p>
+      <div class="panel panel-l"><span class="crest">鮨</span></div>
+      <div class="panel panel-r"><span class="crest">鮨</span></div>
+      <div class="rod"></div>
+    </div>
+  </section>
+
+  <button class="copy rise" id="copy" type="button">Copy password</button>
+
+  <p class="hint rise" id="hint" role="status">Wi-Fi settings &rarr; <b>Sushi 5G</b> &rarr; paste.</p>
+</main>
+
+<script>
+  var PASSWORD = "ilovesushi";
+  var slot = document.getElementById("slot");
+  var toggle = document.getElementById("toggle");
+  var copy = document.getElementById("copy");
+  var hint = document.getElementById("hint");
+  var timer;
+
+  function setOpen(state){
+    slot.classList.toggle("open", state);
+    toggle.textContent = state ? "Hide" : "Show";
+    toggle.setAttribute("aria-expanded", String(state));
+  }
+
+  toggle.addEventListener("click", function(){
+    setOpen(!slot.classList.contains("open"));
+  });
+
+  function legacyCopy(){
+    var ta = document.createElement("textarea");
+    ta.value = PASSWORD;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, PASSWORD.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copied(){
+    clearTimeout(timer);
+    copy.textContent = "Copied";
+    copy.classList.add("done");
+    hint.innerHTML = "Wi-Fi settings &rarr; <b>Sushi 5G</b> &rarr; paste.";
+    timer = setTimeout(function(){
+      copy.textContent = "Copy password";
+      copy.classList.remove("done");
+    }, 2400);
+  }
+
+  function failed(){
+    setOpen(true);
+    hint.innerHTML = "Couldn&rsquo;t copy automatically. Press and hold the password above to copy it.";
+  }
+
+  copy.addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PASSWORD).then(copied, function(){
+        legacyCopy() ? copied() : failed();
+      });
+    } else {
+      legacyCopy() ? copied() : failed();
+    }
+  });
+</script>
+</body>
+</html>
